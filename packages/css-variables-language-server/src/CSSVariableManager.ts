@@ -76,16 +76,18 @@ export default class CSSVariableManager {
   public resolveRecursiveVariables = (value: string) => {
     for (let i = 0; i < 20; i++) {
       const variableReference = value.match(/^var\(\s*([a-zA-Z0-9-]+)\s*\)$/)?.[1];
-      if (variableReference) {
-        const newValue = this.cacheManager.get(variableReference)?.symbol?.value;
-        if (newValue) {
-          value = newValue;
-        } else {
-          break;
-        }
-      } else {
+      if (!variableReference) {
         break;
       }
+
+      const newValue = this.cacheManager.get(variableReference)?.symbol?.value;
+
+      if (newValue) {
+        value = newValue;
+        continue;
+      }
+
+      break;
     }
 
     return value;
